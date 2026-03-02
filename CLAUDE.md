@@ -1,6 +1,6 @@
 # arstore-sdk
 
-EasyDB サーバー（arstore）用のフロントエンド SDK。
+arstore サーバー用のフロントエンド SDK。
 GitHub リポジトリ: arschool-co-jp/arstore-sdk（public）
 
 ## 技術スタック

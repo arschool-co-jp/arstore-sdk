@@ -131,7 +131,7 @@ export class RealtimeManager {
       });
     } else if (msg.type === "error") {
       // エラーは changeType なしで通知
-      console.error(`[easydb-sdk] subscription ${msg.id} error:`, msg.message);
+      console.error(`[arstore-sdk] subscription ${msg.id} error:`, msg.message);
     }
   }
 
