@@ -1,5 +1,5 @@
 /** SDK クライアント初期化オプション */
-export interface EasyDBClientOptions {
+export interface ArStoreClientOptions {
   /** REST API エンドポイント URL */
   endpoint: string;
   /** API キー */
@@ -93,14 +93,14 @@ export type WhereOperator =
 export type OrderDirection = "asc" | "desc";
 
 /** SDK エラー */
-export class EasyDBError extends Error {
+export class ArStoreError extends Error {
   constructor(
     public code: string,
     message: string,
     public details?: unknown,
   ) {
     super(message);
-    this.name = "EasyDBError";
+    this.name = "ArStoreError";
   }
 }
 

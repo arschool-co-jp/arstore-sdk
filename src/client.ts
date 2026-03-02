@@ -1,9 +1,9 @@
 import { CollectionRef } from "./collection.js";
 import { RealtimeManager } from "./realtime.js";
-import type { CollectionInfo, EasyDBClientOptions } from "./types.js";
-import { EasyDBError } from "./types.js";
+import type { CollectionInfo, ArStoreClientOptions } from "./types.js";
+import { ArStoreError } from "./types.js";
 
-export class EasyDBClient {
+export class ArStoreClient {
   readonly endpoint: string;
   readonly apiKey: string;
   readonly timeout: number;
@@ -11,7 +11,7 @@ export class EasyDBClient {
   /** @internal */
   _realtime: RealtimeManager | null = null;
 
-  constructor(options: EasyDBClientOptions) {
+  constructor(options: ArStoreClientOptions) {
     this.endpoint = options.endpoint.replace(/\/+$/, "");
     this.apiKey = options.apiKey;
     this.timeout = options.timeout ?? 10000;
@@ -73,22 +73,22 @@ export class EasyDBClient {
         } catch {
           // ignore JSON parse errors
         }
-        throw new EasyDBError(code, message, details);
+        throw new ArStoreError(code, message, details);
       }
 
       return res;
     } catch (err) {
-      if (err instanceof EasyDBError) throw err;
+      if (err instanceof ArStoreError) throw err;
       if (err instanceof DOMException && err.name === "AbortError") {
-        throw new EasyDBError("TIMEOUT", `Request timed out after ${this.timeout}ms`);
+        throw new ArStoreError("TIMEOUT", `Request timed out after ${this.timeout}ms`);
       }
-      throw new EasyDBError("NETWORK_ERROR", (err as Error).message);
+      throw new ArStoreError("NETWORK_ERROR", (err as Error).message);
     } finally {
       clearTimeout(timer);
     }
   }
 }
 
-export function createClient(options: EasyDBClientOptions): EasyDBClient {
-  return new EasyDBClient(options);
+export function createClient(options: ArStoreClientOptions): ArStoreClient {
+  return new ArStoreClient(options);
 }

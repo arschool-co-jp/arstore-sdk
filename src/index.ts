@@ -1,15 +1,15 @@
-export { createClient, EasyDBClient } from "./client.js";
+export { createClient, ArStoreClient } from "./client.js";
 export { CollectionRef, DocumentRef } from "./collection.js";
 export { QueryBuilder } from "./query.js";
 export { RealtimeManager } from "./realtime.js";
 export {
-  EasyDBError,
+  ArStoreError,
   type BulkOperation,
   type BulkResult,
   type CollectionInfo,
   type CreateResult,
   type DeleteResult,
-  type EasyDBClientOptions,
+  type ArStoreClientOptions,
   type ListResult,
   type OrderDirection,
   type SearchOptions,

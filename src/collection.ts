@@ -1,4 +1,4 @@
-import type { EasyDBClient } from "./client.js";
+import type { ArStoreClient } from "./client.js";
 import { QueryBuilder } from "./query.js";
 import type {
   BulkOperation,
@@ -15,10 +15,10 @@ import type {
 
 export class CollectionRef<T> {
   /** @internal */
-  private readonly _client: EasyDBClient;
+  private readonly _client: ArStoreClient;
   readonly name: string;
 
-  constructor(client: EasyDBClient, name: string) {
+  constructor(client: ArStoreClient, name: string) {
     this._client = client;
     this.name = name;
   }
@@ -83,11 +83,11 @@ export class CollectionRef<T> {
 
 export class DocumentRef<T> {
   /** @internal */
-  private readonly _client: EasyDBClient;
+  private readonly _client: ArStoreClient;
   private readonly _collection: string;
   readonly id: string;
 
-  constructor(client: EasyDBClient, collection: string, id: string) {
+  constructor(client: ArStoreClient, collection: string, id: string) {
     this._client = client;
     this._collection = collection;
     this.id = id;

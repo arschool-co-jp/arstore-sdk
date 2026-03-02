@@ -1,4 +1,4 @@
-import type { EasyDBClient } from "./client.js";
+import type { ArStoreClient } from "./client.js";
 import type { RealtimeManager } from "./realtime.js";
 import type {
   ListResult,
@@ -23,13 +23,13 @@ const SIMPLE_OPS = new Set<WhereOperator>([
 
 export class QueryBuilder<T> {
   /** @internal */
-  private readonly _client: EasyDBClient;
+  private readonly _client: ArStoreClient;
   /** @internal */
   private readonly _collection: string;
   /** @internal */
   private readonly _params: QueryParams;
 
-  constructor(client: EasyDBClient, collection: string, params?: QueryParams) {
+  constructor(client: ArStoreClient, collection: string, params?: QueryParams) {
     this._client = client;
     this._collection = collection;
     this._params = params ?? { wheres: [] };
