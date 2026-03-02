@@ -181,8 +181,10 @@ function applyChange(
   document: unknown,
   documentId?: string,
 ): unknown[] {
-  const getId = (doc: unknown): string | undefined =>
-    (doc as Record<string, unknown>)?.id as string | undefined;
+  const getId = (doc: unknown): string | undefined => {
+    const d = doc as Record<string, unknown>;
+    return (d?._id ?? d?.id) as string | undefined;
+  };
 
   switch (changeType) {
     case "insert":
